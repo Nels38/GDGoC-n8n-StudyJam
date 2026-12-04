@@ -1,0 +1,102 @@
+{
+  "name": "P1_2604806_NelsonFernando",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "P1-test",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fd295342-d619-45e6-a424-8a97a2b03221",
+      "name": "Webhook",
+      "webhookId": "8b7c919d-3601-4cd1-be52-297d9b617de7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "62031ebb-b66a-4a37-8130-ba0fd1ad663a",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            },
+            {
+              "id": "f0486515-9797-4e24-9047-1ce7a8283e4c",
+              "name": "massage",
+              "value": "=terimakasih {{ $json.body.Nama }} Pesan kamu {{ $json.body.Pesan }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a24d32b5-f02d-45e3-b9e5-ed404f5ac149",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "ea79a292-297e-4aeb-b4e2-6350a3d83043",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "13b8cde8-d6f5-40f5-afd2-117e73804fd6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d219aba8d13f945fdd309d99e6fa95a6c30db8037bab9b3be80be2410f2df7ee"
+  },
+  "nodeGroups": [],
+  "id": "yuPSl8kT6naoBa8l",
+  "tags": []
+}
